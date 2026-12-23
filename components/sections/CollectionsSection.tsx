@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { PendingLink } from "@/components/ui/ActionLoader";
 
 const COLLECTIONS = [
   {
@@ -79,9 +79,9 @@ export default function CollectionsSection() {
                   {col.description}
                 </p>
                 <div className="mt-8">
-                  <Link href="/products" className="btn-primary inline-flex">
+                  <PendingLink href="/products" pendingText="Loading..." className="btn-primary inline-flex">
                     Explore Products
-                  </Link>
+                  </PendingLink>
                 </div>
               </div>
             </div>

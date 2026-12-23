@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
+import { PendingLink } from "@/components/ui/ActionLoader";
 
 const SERVICES = [
   "Air Suspension Spare Parts",
@@ -78,9 +78,9 @@ export default function AboutSection() {
             </ul>
 
             <div className="mt-10">
-              <Link href="/products" className="btn-primary">
+              <PendingLink href="/products" pendingText="Loading..." className="btn-primary">
                 Explore Our Products
-              </Link>
+              </PendingLink>
             </div>
           </div>
         </div>

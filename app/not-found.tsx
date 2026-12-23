@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PendingLink } from "@/components/ui/ActionLoader";
 
 export default function NotFound() {
   return (
@@ -12,12 +12,12 @@ export default function NotFound() {
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
         <div className="flex items-center justify-center gap-4 mt-8">
-          <Link href="/" className="btn-primary">
+          <PendingLink href="/" pendingText="Loading..." className="btn-primary">
             Go Home
-          </Link>
-          <Link href="/products" className="btn-secondary">
+          </PendingLink>
+          <PendingLink href="/products" pendingText="Loading..." className="btn-secondary">
             View Products
-          </Link>
+          </PendingLink>
         </div>
       </div>
     </div>

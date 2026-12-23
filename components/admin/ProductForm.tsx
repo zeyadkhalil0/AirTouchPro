@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase/client";
 import { PRODUCT_CATEGORIES } from "@/lib/constants";
 import type { Product } from "@/types";
 import { ArrowLeft, Save, Upload, CheckCircle, AlertCircle } from "lucide-react";
-import Link from "next/link";
+import { LoadingButton, PendingLink, Spinner } from "@/components/ui/ActionLoader";
 
 type FormData = {
   name: string;
@@ -31,6 +31,7 @@ export default function ProductForm({ product, mode }: Props) {
     img: product?.img ?? "",
   });
   const [loading, setLoading] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [toast, setToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
   const [imagePreview, setImagePreview] = useState<string>(product?.img ?? "");
 
@@ -53,7 +54,7 @@ export default function ProductForm({ product, mode }: Props) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    setLoading(true);
+    setUploading(true);
     const ext = file.name.split(".").pop();
     const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
 
@@ -64,7 +65,7 @@ export default function ProductForm({ product, mode }: Props) {
 
     if (error) {
       setToast({ type: "error", message: `Upload failed: ${error.message}` });
-      setLoading(false);
+      setUploading(false);
       return;
     }
 
@@ -86,7 +87,7 @@ export default function ProductForm({ product, mode }: Props) {
     }
 
     setToast({ type: "success", message: "Image uploaded successfully!" });
-    setLoading(false);
+    setUploading(false);
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -156,12 +157,13 @@ export default function ProductForm({ product, mode }: Props) {
 
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
-        <Link
+        <PendingLink
           href="/admin/products"
+          showSpinner={false}
           className="p-2 rounded-lg text-white/30 hover:text-white/70 hover:bg-white/5 transition-colors"
         >
           <ArrowLeft size={18} />
-        </Link>
+        </PendingLink>
         <div>
           <h1 className="text-2xl font-black text-white">
             {mode === "create" ? "Add Product" : "Edit Product"}
@@ -252,12 +254,28 @@ export default function ProductForm({ product, mode }: Props) {
           </label>
 
           {/* Upload button */}
-          <label className="flex items-center gap-3 px-4 py-3 bg-[#0a0a0a] border border-dashed border-white/15 hover:border-white/30 rounded-lg cursor-pointer transition-colors mb-3">
-            <Upload size={16} className="text-white/30" />
-            <span className="text-sm text-white/30">Click to upload image</span>
+          <label
+            className={`flex items-center gap-3 px-4 py-3 bg-[#0a0a0a] border border-dashed rounded-lg transition-colors mb-3 ${
+              uploading
+                ? "border-[#ffeb20]/50 cursor-wait opacity-80"
+                : "border-white/15 hover:border-white/30 cursor-pointer"
+            }`}
+          >
+            {uploading ? (
+              <>
+                <Spinner size={16} className="text-[#ffeb20]" />
+                <span className="text-sm text-[#ffeb20]">Uploading image...</span>
+              </>
+            ) : (
+              <>
+                <Upload size={16} className="text-white/30" />
+                <span className="text-sm text-white/30">Click to upload image</span>
+              </>
+            )}
             <input
               type="file"
               accept="image/*"
+              disabled={uploading}
               onChange={handleImageUpload}
               className="hidden"
             />
@@ -292,20 +310,24 @@ export default function ProductForm({ product, mode }: Props) {
 
         {/* Submit */}
         <div className="flex items-center gap-4 pt-2">
-          <button
+          <LoadingButton
             type="submit"
-            disabled={loading}
-            className="inline-flex items-center gap-2 bg-[#ffeb20] text-[#040316] px-6 py-3 rounded-lg font-bold text-sm hover:bg-[#f5e000] transition-colors disabled:opacity-60 disabled:cursor-not-allowed shadow-sm"
+            loading={loading}
+            disabled={uploading}
+            loadingText="Saving..."
+            spinnerSize={16}
+            icon={<Save size={16} />}
+            className="bg-[#ffeb20] text-[#040316] px-6 py-3 rounded-lg font-bold text-sm hover:bg-[#f5e000] shadow-sm"
           >
-            <Save size={16} />
-            {loading ? "Saving..." : mode === "create" ? "Create Product" : "Save Changes"}
-          </button>
-          <Link
+            {mode === "create" ? "Create Product" : "Save Changes"}
+          </LoadingButton>
+          <PendingLink
             href="/admin/products"
-            className="text-sm text-white/30 hover:text-white/60 px-4 py-2 rounded-lg transition-colors"
+            pendingText="Returning..."
+            className="text-sm text-white/30 hover:text-white/60 px-4 py-2 rounded-lg transition-colors inline-flex items-center gap-1.5"
           >
             Cancel
-          </Link>
+          </PendingLink>
         </div>
       </form>
     </div>

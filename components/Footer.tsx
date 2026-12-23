@@ -3,6 +3,7 @@ import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 import { getWhatsAppUrl } from "@/lib/utils";
+import { PendingLink, InlineLinkSpinner } from "@/components/ui/ActionLoader";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -29,9 +30,9 @@ export default function Footer() {
             >
               WhatsApp Us
             </a>
-            <Link href="/products" className="btn-secondary">
+            <PendingLink href="/products" pendingText="Loading..." className="btn-secondary">
               View Products
-            </Link>
+            </PendingLink>
           </div>
         </div>
       </div>
@@ -101,9 +102,10 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-white/50 hover:text-[#ffeb20] transition-colors"
+                    className="text-white/50 hover:text-[#ffeb20] transition-colors inline-flex items-center"
                   >
                     {item.label}
+                    <InlineLinkSpinner size={12} className="text-[#ffeb20]" />
                   </Link>
                 </li>
               ))}
@@ -127,9 +129,10 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-white/50 hover:text-[#ffeb20] transition-colors"
+                    className="text-white/50 hover:text-[#ffeb20] transition-colors inline-flex items-center"
                   >
                     {item.label}
+                    <InlineLinkSpinner size={12} className="text-[#ffeb20]" />
                   </Link>
                 </li>
               ))}

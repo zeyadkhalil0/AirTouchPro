@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Eye, EyeOff, LogIn } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
+import { LoadingButton, PendingLink } from "@/components/ui/ActionLoader";
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
@@ -112,29 +112,26 @@ export default function AdminLoginPage() {
               </div>
             )}
 
-            <button
+            <LoadingButton
               type="submit"
-              disabled={loading}
-              className="w-full flex items-center justify-center gap-2 bg-[#ffeb20] text-[#040316] py-3 rounded-lg font-bold text-sm transition-all hover:bg-[#f5e000] disabled:opacity-60 disabled:cursor-not-allowed shadow-sm"
+              loading={loading}
+              loadingText="Signing In..."
+              spinnerSize={16}
+              icon={<LogIn size={16} />}
+              className="w-full bg-[#ffeb20] text-[#040316] py-3 rounded-lg font-bold text-sm hover:bg-[#f5e000] shadow-sm"
             >
-              {loading ? (
-                "Signing In..."
-              ) : (
-                <>
-                  <LogIn size={16} />
-                  Sign In to Admin
-                </>
-              )}
-            </button>
+              Sign In to Admin
+            </LoadingButton>
           </form>
 
           <div className="mt-6 pt-6 border-t border-white/5 text-center">
-            <Link
+            <PendingLink
               href="/"
-              className="text-xs text-white/20 hover:text-white/50 transition-colors"
+              pendingText="Loading..."
+              className="text-xs text-white/20 hover:text-white/50 transition-colors inline-flex items-center gap-1.5"
             >
               ← Return to Public Site
-            </Link>
+            </PendingLink>
           </div>
         </div>
       </div>

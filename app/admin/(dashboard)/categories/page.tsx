@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { Pencil, Trash2, AlertTriangle, CheckCircle } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { PRODUCT_CATEGORIES } from "@/lib/constants";
+import { LoadingButton } from "@/components/ui/ActionLoader";
 
 type CategoryItem = {
   name: string;
@@ -16,6 +17,8 @@ export default function AdminCategoriesPage() {
   const [editCat, setEditCat] = useState<{ old: string; new: string } | null>(null);
   const [toast, setToast] = useState<{ type: "success" | "error"; msg: string } | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
+  const [savingRename, setSavingRename] = useState(false);
+  const [deletingCat, setDeletingCat] = useState(false);
 
   function showToast(type: "success" | "error", msg: string) {
     setToast({ type, msg });
@@ -69,11 +72,13 @@ export default function AdminCategoriesPage() {
   }, []);
 
   async function handleRename() {
-    if (!editCat || !editCat.new.trim()) return;
+    if (!editCat || !editCat.new.trim() || savingRename) return;
+    setSavingRename(true);
     const { error } = await supabase
       .from("Products")
       .update({ category: editCat.new.trim() })
       .eq("category", editCat.old);
+    setSavingRename(false);
     if (error) {
       showToast("error", error.message);
     } else {
@@ -84,10 +89,12 @@ export default function AdminCategoriesPage() {
   }
 
   async function handleDelete(catName: string) {
+    setDeletingCat(true);
     const { error } = await supabase
       .from("Products")
       .delete()
       .eq("category", catName);
+    setDeletingCat(false);
     if (error) {
       showToast("error", error.message);
     } else {
@@ -153,15 +160,19 @@ export default function AdminCategoriesPage() {
                       autoFocus
                       className="flex-1 px-3 py-1.5 bg-[#111] border border-[#ffeb20] rounded-lg text-white text-sm focus:outline-none"
                     />
-                    <button
+                    <LoadingButton
                       onClick={handleRename}
-                      className="text-xs font-bold text-[#ffeb20] hover:text-white px-2 py-1 rounded-md transition-colors"
+                      loading={savingRename}
+                      loadingText="Saving..."
+                      spinnerSize={12}
+                      className="text-xs font-bold text-[#ffeb20] hover:text-white px-2 py-1 rounded-md"
                     >
                       Save
-                    </button>
+                    </LoadingButton>
                     <button
                       onClick={() => setEditCat(null)}
-                      className="text-xs text-white/30 hover:text-white/60 px-2 py-1 rounded-md transition-colors"
+                      disabled={savingRename}
+                      className="text-xs text-white/30 hover:text-white/60 px-2 py-1 rounded-md transition-colors disabled:opacity-40"
                     >
                       Cancel
                     </button>
@@ -218,16 +229,20 @@ export default function AdminCategoriesPage() {
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteTarget(null)}
-                className="flex-1 py-2.5 text-sm font-semibold border border-white/10 text-white/50 hover:text-white hover:border-white/20 rounded-lg transition-colors"
+                disabled={deletingCat}
+                className="flex-1 py-2.5 text-sm font-semibold border border-white/10 text-white/50 hover:text-white hover:border-white/20 rounded-lg transition-colors disabled:opacity-40"
               >
                 Cancel
               </button>
-              <button
+              <LoadingButton
                 onClick={() => handleDelete(deleteTarget)}
-                className="flex-1 py-2.5 text-sm font-bold bg-[#ED3E00] text-white hover:bg-[#cc3600] rounded-lg transition-colors"
+                loading={deletingCat}
+                loadingText="Deleting..."
+                spinnerSize={14}
+                className="flex-1 py-2.5 text-sm font-bold bg-[#ED3E00] text-white hover:bg-[#cc3600] rounded-lg"
               >
                 Delete All
-              </button>
+              </LoadingButton>
             </div>
           </div>
         </div>

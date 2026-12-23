@@ -4,6 +4,7 @@ import { useState } from "react";
 import { MapPin, Phone, Mail, Send, CheckCircle } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 import { getWhatsAppUrl } from "@/lib/utils";
+import { LoadingButton } from "@/components/ui/ActionLoader";
 
 export default function ContactSection() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -191,20 +192,16 @@ export default function ContactSection() {
                   </p>
                 )}
 
-                <button
+                <LoadingButton
                   type="submit"
-                  disabled={status === "loading"}
-                  className="btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
+                  loading={status === "loading"}
+                  loadingText="Sending..."
+                  icon={<Send size={14} />}
+                  iconPosition="right"
+                  className="btn-primary"
                 >
-                  {status === "loading" ? (
-                    "Sending..."
-                  ) : (
-                    <>
-                      Send Message
-                      <Send size={14} />
-                    </>
-                  )}
-                </button>
+                  Send Message
+                </LoadingButton>
               </form>
             )}
           </div>

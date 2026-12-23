@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { PendingLink, LinkPendingIconSlot } from "@/components/ui/ActionLoader";
 
 interface CategoryCardData {
   title: string;
@@ -112,13 +113,14 @@ export default function CategoriesSection() {
             </p>
           </div>
 
-          <Link
+          <PendingLink
             href="/products"
+            pendingText="Loading..."
+            trailingIcon={<ArrowUpRight size={14} />}
             className="inline-flex items-center gap-2 text-xs font-bold text-white border border-white/20 hover:border-[#ffeb20] hover:text-[#ffeb20] px-4 py-2.5 rounded-xl transition-all self-start md:self-auto"
           >
             <span>View All Categories</span>
-            <ArrowUpRight size={14} />
-          </Link>
+          </PendingLink>
         </div>
 
         {/* Categories Grid */}
@@ -147,7 +149,10 @@ export default function CategoriesSection() {
                 )}
 
                 <div className="absolute top-3 right-3 w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/60 group-hover:text-[#040316] group-hover:bg-[#ffeb20] group-hover:border-[#ffeb20] transition-all">
-                  <ArrowUpRight size={14} />
+                  <LinkPendingIconSlot
+                    idleIcon={<ArrowUpRight size={14} />}
+                    spinnerSize={14}
+                  />
                 </div>
               </div>
 

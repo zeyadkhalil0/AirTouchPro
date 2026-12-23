@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { CheckCircle2, MessageCircle, ArrowRight } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/utils";
+import { PendingLink } from "@/components/ui/ActionLoader";
 
 interface BuildProfile {
   id: string;
@@ -261,14 +261,14 @@ export default function BuildAdvisorSection() {
                       </div>
                     </div>
 
-                    <Link
+                    <PendingLink
                       href={`/products?category=${encodeURIComponent(item.categoryParam)}`}
+                      trailingIcon={<ArrowRight size={11} />}
                       className="text-[11px] font-bold text-[#040316]/40 hover:text-[#040316] flex items-center gap-1 flex-shrink-0 pt-0.5 transition-colors"
                       title={`Browse ${item.categoryParam}`}
                     >
                       <span>Browse</span>
-                      <ArrowRight size={11} />
-                    </Link>
+                    </PendingLink>
                   </div>
                 ))}
               </div>

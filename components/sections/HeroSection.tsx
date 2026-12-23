@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown, ChevronRight } from "lucide-react";
+import { PendingLink } from "@/components/ui/ActionLoader";
 
 const HERO_IMAGES = [
   "/images/desktop-hero1.webp",
@@ -97,10 +97,14 @@ export default function HeroSection() {
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-4 mt-10">
-              <Link href="/products" className="btn-primary">
+              <PendingLink
+                href="/products"
+                pendingText="Loading..."
+                trailingIcon={<ChevronRight size={16} />}
+                className="btn-primary"
+              >
                 Explore Products
-                <ChevronRight size={16} />
-              </Link>
+              </PendingLink>
               <a href="#airtouch-pro" className="btn-secondary">
                 AirTouch Pro
                 <span className="ml-1 inline-block px-1.5 py-0.5 rounded-md bg-[#ffeb20] text-[#040316] text-[10px] font-bold leading-none">

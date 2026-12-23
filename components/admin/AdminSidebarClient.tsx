@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
+import { LoadingButton, LinkPendingIconSlot } from "@/components/ui/ActionLoader";
 
 const NAV_ITEMS = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
@@ -109,7 +110,10 @@ export default function AdminSidebarClient({ children, userEmail }: Props) {
                 >
                   <Icon size={16} className="flex-shrink-0" />
                   <span className="flex-1">{item.label}</span>
-                  {isActive && <ChevronRight size={13} />}
+                  <LinkPendingIconSlot
+                    idleIcon={isActive ? <ChevronRight size={13} /> : null}
+                    spinnerSize={13}
+                  />
                 </Link>
               );
             })}
@@ -143,14 +147,16 @@ export default function AdminSidebarClient({ children, userEmail }: Props) {
               </div>
             </div>
           )}
-          <button
+          <LoadingButton
             onClick={handleSignOut}
-            disabled={signingOut}
-            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-white/35 hover:text-[#ED3E00] hover:bg-[#ED3E00]/[0.08] transition-all w-full disabled:opacity-50"
+            loading={signingOut}
+            loadingText="Signing out…"
+            spinnerSize={13}
+            icon={<LogOut size={13} className="flex-shrink-0" />}
+            className="justify-start px-3 py-2 rounded-lg text-xs text-white/35 hover:text-[#ED3E00] hover:bg-[#ED3E00]/[0.08] w-full"
           >
-            <LogOut size={13} className="flex-shrink-0" />
-            {signingOut ? "Signing out…" : "Sign Out"}
-          </button>
+            Sign Out
+          </LoadingButton>
         </div>
       </aside>
 

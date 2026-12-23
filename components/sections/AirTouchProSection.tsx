@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import {
   Gauge,
@@ -10,6 +9,7 @@ import {
 } from "lucide-react";
 import { AIRTOUCH_PRO_FEATURES, AIRTOUCH_PRO_SPECS } from "@/lib/constants";
 import { getWhatsAppUrl } from "@/lib/utils";
+import { PendingLink } from "@/components/ui/ActionLoader";
 
 const ICON_MAP: Record<string, React.ElementType> = {
   gauge: Gauge,
@@ -60,12 +60,13 @@ export default function AirTouchProSection() {
               >
                 Inquire About Pro
               </a>
-              <Link
+              <PendingLink
                 href="/products"
+                pendingText="Loading..."
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#040316] px-4 py-2.5 rounded-lg border border-[#040316]/15 hover:border-[#040316] transition-colors"
               >
                 View All Products
-              </Link>
+              </PendingLink>
             </div>
           </div>
 

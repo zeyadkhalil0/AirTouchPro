@@ -6,6 +6,11 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn, formatImageUrl, getWhatsAppUrl } from "@/lib/utils";
 import type { Product } from "@/types";
+import {
+  PendingLink,
+  ImageLinkPendingOverlay,
+  InlineLinkSpinner,
+} from "@/components/ui/ActionLoader";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -74,6 +79,7 @@ export function ProductCard({
             onError={() => setImgError(true)}
             unoptimized={isSignedOrExternal}
           />
+          <ImageLinkPendingOverlay />
         </Link>
 
         {/* Badges Overlay */}
@@ -114,6 +120,7 @@ export function ProductCard({
             className="hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#ffeb20] rounded-sm"
           >
             {product.name}
+            <InlineLinkSpinner className="text-[#ED3E00]" />
           </Link>
         </h3>
 
@@ -125,16 +132,19 @@ export function ProductCard({
 
         {/* Action Row */}
         <div className="mt-4 pt-3.5 border-t border-[#040316]/6 flex items-center gap-2">
-          <Link
+          <PendingLink
             href={`/products/${product.id}`}
+            pendingText="Loading..."
+            trailingIcon={
+              <ArrowUpRight
+                size={13}
+                className="transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+              />
+            }
             className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold bg-[#040316] text-white hover:bg-[#ED3E00] transition-colors duration-200 shadow-xs group/btn focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#ffeb20]"
           >
             <span>View Details</span>
-            <ArrowUpRight
-              size={13}
-              className="transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-            />
-          </Link>
+          </PendingLink>
 
           <a
             href={whatsappInquiryUrl}

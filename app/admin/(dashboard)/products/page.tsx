@@ -16,6 +16,7 @@ import { supabase } from "@/lib/supabase/client";
 import { formatImageUrl } from "@/lib/utils";
 import type { Product } from "@/types";
 import { PRODUCT_CATEGORIES } from "@/lib/constants";
+import { LoadingButton, PendingLink, LinkPendingIconSlot } from "@/components/ui/ActionLoader";
 
 const PAGE_SIZE = 20;
 
@@ -99,13 +100,14 @@ export default function AdminProductsPage() {
             {loading ? "Loading..." : `${products.length} products`}
           </p>
         </div>
-        <Link
+        <PendingLink
           href="/admin/products/new"
+          pendingText="Opening..."
           className="inline-flex items-center gap-2 bg-[#ffeb20] text-[#040316] px-4 py-2 text-sm font-bold hover:bg-[#f5e000] rounded-lg transition-colors shadow-sm"
         >
           <Plus size={16} />
           Add Product
-        </Link>
+        </PendingLink>
       </div>
 
       {/* Filters */}
@@ -225,10 +227,14 @@ export default function AdminProductsPage() {
                         <div className="flex items-center justify-end gap-3">
                           <Link
                             href={`/admin/products/${product.id}/edit`}
-                            className="p-1.5 rounded-md text-white/30 hover:text-[#ffeb20] hover:bg-white/5 transition-colors"
+                            className="p-1.5 rounded-md text-white/30 hover:text-[#ffeb20] hover:bg-white/5 transition-colors inline-flex items-center justify-center"
                             aria-label="Edit product"
                           >
-                            <Edit size={14} />
+                            <LinkPendingIconSlot
+                              idleIcon={<Edit size={14} />}
+                              spinnerSize={14}
+                              spinnerClassName="text-[#ffeb20]"
+                            />
                           </Link>
                           <button
                             onClick={() => setDeleteId(product.id)}
@@ -290,17 +296,20 @@ export default function AdminProductsPage() {
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteId(null)}
-                className="flex-1 py-2.5 text-sm font-semibold border border-white/10 text-white/50 hover:text-white hover:border-white/20 rounded-lg transition-colors"
+                disabled={deleting}
+                className="flex-1 py-2.5 text-sm font-semibold border border-white/10 text-white/50 hover:text-white hover:border-white/20 rounded-lg transition-colors disabled:opacity-40"
               >
                 Cancel
               </button>
-              <button
+              <LoadingButton
                 onClick={() => handleDelete(deleteId)}
-                disabled={deleting}
-                className="flex-1 py-2.5 text-sm font-bold bg-[#ED3E00] text-white hover:bg-[#cc3600] rounded-lg transition-colors disabled:opacity-60"
+                loading={deleting}
+                loadingText="Deleting..."
+                spinnerSize={14}
+                className="flex-1 py-2.5 text-sm font-bold bg-[#ED3E00] text-white hover:bg-[#cc3600] rounded-lg"
               >
-                {deleting ? "Deleting..." : "Delete"}
-              </button>
+                Delete
+              </LoadingButton>
             </div>
           </div>
         </div>

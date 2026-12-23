@@ -6,6 +6,7 @@ import { ArrowLeft, Tag } from "lucide-react";
 import { getProductById, getRelatedProducts } from "@/lib/products";
 import { formatImageUrl, getWhatsAppUrl } from "@/lib/utils";
 import { ProductCard } from "@/components/ProductCard";
+import { PendingLink } from "@/components/ui/ActionLoader";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -54,13 +55,14 @@ export default async function ProductDetailPage({ params }: Props) {
 
       {/* Main Product */}
       <div className="container-max py-12">
-        <Link
+        <PendingLink
           href="/products"
+          pendingText="Loading products..."
           className="inline-flex items-center gap-2 text-sm text-[#040316]/50 hover:text-[#040316] mb-8 transition-colors"
         >
           <ArrowLeft size={14} />
           Back to Products
-        </Link>
+        </PendingLink>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           {/* Image */}
@@ -162,12 +164,12 @@ export default async function ProductDetailPage({ params }: Props) {
               <h2 className="text-2xl font-black text-[#040316]">
                 Related Products
               </h2>
-              <Link
+              <PendingLink
                 href="/products"
-                className="text-sm font-semibold text-[#040316]/40 hover:text-[#040316] transition-colors"
+                className="text-sm font-semibold text-[#040316]/40 hover:text-[#040316] transition-colors inline-flex items-center gap-1.5"
               >
                 View All →
-              </Link>
+              </PendingLink>
             </div>
 
             <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Package, Tags, Plus, ArrowRight, Clock } from "lucide-react";
 import { createServerClient } from "@/lib/supabase/server";
+import { PendingLink, LinkPendingIconSlot } from "@/components/ui/ActionLoader";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -65,13 +66,14 @@ export default async function AdminDashboardPage() {
             Welcome back — here&apos;s your product overview.
           </p>
         </div>
-        <Link
+        <PendingLink
           href="/admin/products/new"
+          pendingText="Opening..."
           className="inline-flex items-center gap-2 bg-[#ffeb20] text-[#040316] px-5 py-2.5 text-sm font-bold hover:bg-[#f5e000] transition-colors rounded-lg shadow-sm self-start sm:self-auto"
         >
           <Plus size={16} />
           Add Product
-        </Link>
+        </PendingLink>
       </div>
 
       {/* ── Stat Cards ── */}
@@ -92,7 +94,11 @@ export default async function AdminDashboardPage() {
               </div>
               <div className="text-xs text-white/35 font-medium flex items-center gap-1">
                 {card.label}
-                <ArrowRight size={11} className="opacity-0 group-hover:opacity-100 transition-opacity ml-1" />
+                <LinkPendingIconSlot
+                  idleIcon={<ArrowRight size={11} className="opacity-0 group-hover:opacity-100 transition-opacity ml-1" />}
+                  spinnerSize={11}
+                  spinnerClassName="ml-1 text-[#ffeb20]"
+                />
               </div>
             </Link>
           );
@@ -112,7 +118,9 @@ export default async function AdminDashboardPage() {
             <p className="text-sm font-semibold text-white">Add New Product</p>
             <p className="text-xs text-white/30 mt-0.5">Upload image & details</p>
           </div>
-          <ArrowRight size={14} className="ml-auto text-white/20 group-hover:text-white/50 transition-colors" />
+          <div className="ml-auto text-white/20 group-hover:text-white/50 transition-colors">
+            <LinkPendingIconSlot idleIcon={<ArrowRight size={14} />} spinnerSize={14} />
+          </div>
         </Link>
         <Link
           href="/admin/products"
@@ -125,7 +133,9 @@ export default async function AdminDashboardPage() {
             <p className="text-sm font-semibold text-white">Manage Products</p>
             <p className="text-xs text-white/30 mt-0.5">Edit, delete, filter</p>
           </div>
-          <ArrowRight size={14} className="ml-auto text-white/20 group-hover:text-white/50 transition-colors" />
+          <div className="ml-auto text-white/20 group-hover:text-white/50 transition-colors">
+            <LinkPendingIconSlot idleIcon={<ArrowRight size={14} />} spinnerSize={14} />
+          </div>
         </Link>
       </div>
 
@@ -170,12 +180,13 @@ export default async function AdminDashboardPage() {
                       {p.badge}
                     </span>
                   )}
-                  <Link
+                  <PendingLink
                     href={`/admin/products/${p.id}/edit`}
-                    className="text-xs text-white/25 hover:text-[#ffeb20] transition-colors font-medium"
+                    pendingText="Loading..."
+                    className="text-xs text-white/25 hover:text-[#ffeb20] transition-colors font-medium inline-flex items-center gap-1"
                   >
                     Edit
-                  </Link>
+                  </PendingLink>
                 </div>
               </div>
             ))}

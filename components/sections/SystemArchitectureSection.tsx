@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   Activity,
   Cpu,
@@ -7,6 +6,7 @@ import {
   ShieldCheck,
   ArrowRight,
 } from "lucide-react";
+import { PendingLink } from "@/components/ui/ActionLoader";
 
 interface ComponentModule {
   step: string;
@@ -136,13 +136,15 @@ export default function SystemArchitectureSection() {
                   <div className="text-[11px] font-mono text-white/40 mb-3">
                     {mod.keySpecs}
                   </div>
-                  <Link
+                  <PendingLink
                     href={mod.categoryLink}
+                    trailingIcon={
+                      <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                    }
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ffeb20] hover:text-white transition-colors"
                   >
                     <span>Explore {mod.categoryName}</span>
-                    <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                  </Link>
+                  </PendingLink>
                 </div>
               </div>
             );
@@ -163,12 +165,13 @@ export default function SystemArchitectureSection() {
             </div>
 
             <div className="pt-4 border-t border-white/10">
-              <Link
+              <PendingLink
                 href="/products"
+                pendingText="Loading..."
                 className="btn-primary w-full text-center justify-center text-xs"
               >
                 View Complete Parts Catalog
-              </Link>
+              </PendingLink>
             </div>
           </div>
         </div>

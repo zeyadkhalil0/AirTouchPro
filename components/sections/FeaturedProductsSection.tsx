@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getFeaturedProducts } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
+import { PendingLink } from "@/components/ui/ActionLoader";
 
 export default async function FeaturedProductsSection() {
   const featured = await getFeaturedProducts(8);
@@ -31,13 +31,14 @@ export default async function FeaturedProductsSection() {
             </p>
           </div>
 
-          <Link
+          <PendingLink
             href="/products"
+            pendingText="Loading..."
+            trailingIcon={<ArrowUpRight size={14} />}
             className="inline-flex items-center gap-2 text-xs font-bold text-[#040316] border border-[#040316]/20 hover:border-[#040316] hover:bg-[#040316] hover:text-white px-5 py-3 rounded-xl transition-all self-start md:self-auto shadow-2xs"
           >
             <span>Explore Full Catalog</span>
-            <ArrowUpRight size={14} />
-          </Link>
+          </PendingLink>
         </div>
 
         {/* Featured Products Grid */}
@@ -58,12 +59,13 @@ export default async function FeaturedProductsSection() {
             </p>
           </div>
 
-          <Link
+          <PendingLink
             href="/products"
-            className="btn-primary text-xs whitespace-nowrap self-stretch sm:self-auto text-center"
+            pendingText="Loading..."
+            className="btn-primary text-xs whitespace-nowrap self-stretch sm:self-auto justify-center text-center"
           >
             Browse All Products →
-          </Link>
+          </PendingLink>
         </div>
       </div>
     </section>
