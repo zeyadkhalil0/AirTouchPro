@@ -148,7 +148,7 @@ export default function AirTouchProSection() {
           {/* Image gallery */}
           <div className="grid grid-cols-2 gap-4">
             {[
-              { src: "/images/AirTouch-pro-remote.jpg", label: "GameBox Remote" },
+              { src: "/images/airTouch-pro-remote.jpg", label: "GameBox Remote" },
               { src: "/images/Air Managements-pro.webp", label: "Pro Manifold" },
               { src: "/images/Air Managements-pro-1.PNG", label: "Digital Gauge" },
               { src: "/images/airtouch-pro-remote2.webp", label: "Complete Setup" },
