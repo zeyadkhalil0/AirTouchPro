@@ -44,7 +44,7 @@ export default function Navbar() {
             alt="AirTouch Stance"
             width={140}
             height={40}
-            className="h-32 md:h-30 w-auto object-contain"
+            className="h-32 md:h-36 w-auto object-contain"
             priority
           />
         </Link>

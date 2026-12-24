@@ -182,14 +182,14 @@ export const AIRTOUCH_PRO_FEATURES = [
 ];
 
 export const AIRTOUCH_PRO_SPECS = [
-  { label: "Max Pressure", value: "200 PSI" },
-  { label: "Compressor Output", value: "Dual 480C / 580C" },
-  { label: "Tank Capacity", value: "3 Gallon" },
-  { label: "Lift Time (0→Full)", value: "< 8 seconds" },
-  { label: "Control Interface", value: "Digital + Wireless" },
-  { label: "Height Presets", value: "8 Memory Slots" },
+  { label: "Max Pressure", value: "300 PSI" },
+  { label: "Compressor Output", value: "Dual 666C / 444C" },
+  { label: "Tank Capacity", value: "4 Gallon" },
+  { label: "Lift Time (0→Full)", value: "< 4 seconds" },
+  { label: "Control Interface", value: "Digital + Wireless + bettary" },
+  { label: "Height Presets", value: "4 Memory Slots" },
   { label: "Operating Voltage", value: "12V DC" },
-  { label: "Temperature Range", value: "-40°C to +85°C" },
+  { label: "Temperature Range", value: "-40°C to +130°C" },
   { label: "Warranty", value: "2 Years" },
   { label: "Compatibility", value: "Universal (All Makes)" },
 ];

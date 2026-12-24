@@ -74,7 +74,7 @@ export default function AirTouchProSection() {
           <div className="relative group">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#040316] border border-white/10 shadow-2xl">
               <Image
-                src="/images/airtouch-pro-remote.jpg"
+                src="/images/airtouch-pro-remote.png"
                 alt="AirTouch Pro GameBox Wireless Handheld Controller"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -148,10 +148,10 @@ export default function AirTouchProSection() {
           {/* Image gallery */}
           <div className="grid grid-cols-2 gap-4">
             {[
-              { src: "/images/airtouch-pro-remote.jpg", label: "GameBox Remote" },
-              { src: "/images/Air Managements106.webp", label: "Pro Manifold" },
-              { src: "/images/Air Managements107.webp", label: "Digital Gauge" },
-              { src: "/images/Air Managements109.webp", label: "Complete Setup" },
+              { src: "/images/AirTouch-pro-remote.jpg", label: "GameBox Remote" },
+              { src: "/images/Air Managements-pro.webp", label: "Pro Manifold" },
+              { src: "/images/Air Managements-pro-1.PNG", label: "Digital Gauge" },
+              { src: "/images/airtouch-pro-remote2.webp", label: "Complete Setup" },
             ].map((item, i) => (
               <div key={i} className="relative aspect-square overflow-hidden rounded-2xl bg-[#0a0a0a] border border-black/5 group shadow-sm">
                 <Image

@@ -47,7 +47,7 @@ export default function Footer() {
               alt="AirTouch Stance"
               width={140}
               height={40}
-              className="h-8 w-auto object-contain mb-4"
+              className="h-32` w-auto object-contain mb-4"
             />
             <p className="text-sm leading-relaxed text-white/50 max-w-xs">
               Premium air suspension systems designed for performance, comfort,
